@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Материалы к еженедельному ВКС</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #718096;
+            font-size: 16px;
+        }
+        
+        .date-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .date-badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .last-update {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .actions-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #f7fafc;
+        }
+        
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .document-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .document-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .document-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .document-title {
+            font-size: 20px;
+            color: #2d3748;
+            font-weight: 600;
+        }
+        
+        .document-status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-updated {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .status-pending {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+        
+        .document-description {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .document-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .meta-info {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #a0aec0;
+        }
+        
+        .document-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .icon-btn:hover {
+            background: #f7fafc;
+            border-color: #667eea;
+            color: #667eea;
+        }
+        
+        .statistics {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-close {
+            font-size: 24px;
+            cursor: pointer;
+            color: #a0aec0;
+        }
+        
+        .modal-close:hover {
+            color: #2d3748;
+        }
+        
+        .loader {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        .loader.active {
+            display: block;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .iframe-container {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        @media (max-width: 768px) {
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-bar {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            z-index: 2000;
+        }
+        
+        .notification.show {
+            display: flex;
+        }
+        
+        .notification.success {
+            border-left: 4px solid #48bb78;
+        }
+        
+        .notification.error {
+            border-left: 4px solid #f56565;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <h1>📊 Материалы к еженедельному ВКС</h1>
+            <div class="subtitle">Централизованная система управления документами для видеоконференций</div>
+            <div class="date-info">
+                <div class="date-badge" id="currentWeek"></div>
+                <div class="last-update">Последнее обновление: <span id="lastUpdate"></span></div>
+            </div>
+        </div>
+        
+        <!-- Панель действий -->
+        <div class="actions-bar">
+            <button class="btn btn-primary" onclick="exportAllToPDF()">
+                📥 Выгрузить все в PDF
+            </button>
+            <button class="btn btn-secondary" onclick="refreshData()">
+                🔄 Обновить данные
+            </button>
+            <button class="btn btn-secondary" onclick="showStatistics()">
+                📈 Статистика
+            </button>
+            <button class="btn btn-secondary" onclick="showSettings()">
+                ⚙️ Настройки
+            </button>
+        </div>
+        
+        <!-- Статистика -->
+        <div class="statistics" id="statsPanel" style="display: none;">
+            <h2>📈 Статистика по документам</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Всего документов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="updatedCount">4</div>
+                    <div class="stat-label">Обновлено</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="pendingCount">2</div>
+                    <div class="stat-label">Ожидает обновления</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Доступность</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Сетка документов -->
+        <div class="documents-grid">
+            <!-- Доклад к ВКС -->
+            <div class="document-card">
+                <div class="document-header">
+                    <h3 class="document-title">📋 Доклад к ВКС</h3>
+                    <span class="document-status status-updated">Обновлено</span>
+                </div>
+                <p class="document-description">
+                    Основной документ с повесткой дня, ключевыми вопросами и решениями для обсуждения на еженедельной видеоконференции
+                </p>
+                <div class="document-meta">
+                    <div class="meta-info">
+                        <span>📅 Сегодня</span>
+                        <span>👤 Бугаенко Н.В.</span>
+                    </div>
+                    <div class="document-actions">
+                        <button class="icon-btn" onclick="viewDocument('https://disk.yandex.ru/i/GQ0ogsT5k_imvw', 'Доклад к ВКС')" title="Просмотр">
+                            👁️
+                        </button>
+                        <button class="icon-btn" onclick="downloadDocument('report')" title="Скачать PDF">
+                            📥
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Выручка (план/факт) -->
+            <div class="document-card">
+                <div class="document-header">
+                    <h3 class="document-title">💰 Выручка (план/факт)</h3>
+                    <span class="document-status status-updated">Обновлено</span>
+                </div>
+                <p class="document-description">
+                    Сравнительный анализ плановых и фактических показателей выручки за отчетный период
+                </p>
+                <div class="document-meta">
+                    <div class="meta-info">
+                        <span>📅 Сегодня</span>
+                        <span>👤 Бугаенко Н.В.</span>
+                    </div>
+                    <div class="document-actions">
+                        <button class="icon-btn" onclick="viewDocument('https://disk.yandex.ru/i/dy8aFQLUiqnJJA', 'Выручка (план/факт)')" title="Просмотр">
+                            👁️
+                        </button>
+                        <button class="icon-btn" onclick="downloadDocument('revenue')" title="Скачать PDF">
+                            📥
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Планируемая выручка -->
+            <div class="document-card">
+                <div class="document-header">
+                    <h3 class="document-title">📊 Планируемая выручка</h3>
+                    <span class="document-status status-pending">Ожидает обновления</span>
+                </div>
+                <p class="document-description">
+                    Прогноз выручки на следующий отчетный период с детализацией по направлениям деятельности
+                </p>
+                <div class="document-meta">
+                    <div class="meta-info">
+                        <span>📅 Вчера</span>
+                        <span>👤 Бугаенко Н.В.</span>
+                    </div>
+                    <div class="document-actions">
+                        <button class="icon-btn" onclick="viewDocument('https://disk.yandex.ru/i/QPpiG_ZkY4U5Wg', 'Планируемая выручка')" title="Просмотр">
+                            👁️
+                        </button>
+                        <button class="icon-btn" onclick="downloadDocument('planned')" title="Скачать PDF">
+                            📥
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Выручка ВОЛС -->
+            <div class="document-card">
+                <div class="document-header">
+                    <h3 class="document-title">🔌 Выручка ВОЛС</h3>
+                    <span class="document-status status-updated">Обновлено</span>
+                </div>
+                <p class="document-description">
+                    Детальная информация по выручке от размещения волоконно-оптических линий связи
+                </p>
+                <div class="document-meta">
+                    <div class="meta-info">
+                        <span>📅 Сегодня</span>
+                        <span>👤 Корних В.Э.</span>
+                    </div>
+                    <div class="document-actions">
+                        <button class="icon-btn" onclick="viewDocument('https://docs.google.com/spreadsheets/d/1Y9bM7zLRf_gonMUgfQLl57Iu3NgPa78rBXnpxkKLvO0/edit?usp=sharing', 'Выручка ВОЛС')" title="Просмотр">
+                            👁️
+                        </button>
+                        <button class="icon-btn" onclick="downloadDocument('vols_revenue')" title="Скачать PDF">
+                            📥
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Динамика ВОЛС -->
+            <div class="document-card">
+                <div class="document-header">
+                    <h3 class="document-title">📈 Динамика ВОЛС</h3>
+                    <span class="document-status status-updated">Обновлено</span>
+                </div>
+                <p class="document-description">
+                    Анализ динамики развития волоконно-оптических сетей, прогнозы
+                </p>
+                <div class="document-meta">
+                    <div class="meta-info">
+                        <span>📅 Сегодня</span>
+                        <span>👤 Корних В.Э.</span>
+                    </div>
+                    <div class="document-actions">
+                        <button class="icon-btn" onclick="viewDocument('https://disk.yandex.ru/d/fvnOPaMMtztYUQ', 'Динамика ВОЛС')" title="Просмотр">
+                            👁️
+                        </button>
+                        <button class="icon-btn" onclick="downloadDocument('vols_dynamics')" title="Скачать PDF">
+                            📥
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- РГ ВОЛС -->
+            <div class="document-card">
+                <div class="document-header">
+                    <h3 class="document-title">👥 РГ ВОЛС</h3>
+                    <span class="document-status status-pending">Ожидает обновления</span>
+                </div>
+                <p class="document-description">
+                    Отчет рабочей группы по развитию волоконно-оптических линий связи, текущие проекты и задачи
+                </p>
+                <div class="document-meta">
+                    <div class="meta-info">
+                        <span>📅 2 дня назад</span>
+                        <span>👤 Корних В.Э.</span>
+                    </div>
+                    <div class="document-actions">
+                        <button class="icon-btn" onclick="viewDocument('https://disk.yandex.ru/i/bia_XdrcCqjMkw', 'РГ ВОЛС')" title="Просмотр">
+                            👁️
+                        </button>
+                        <button class="icon-btn" onclick="downloadDocument('rg_vols')" title="Скачать PDF">
+                            📥
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Выручка ЭСК -->
+            <div class="document-card">
+                <div class="document-header">
+                    <h3 class="document-title">💡 Выручка ЭСК</h3>
+                    <span class="document-status status-updated">Обновлено</span>
+                </div>
+                <p class="document-description">
+                    Детальная информация по выручке АО "Энергосервис Кубани"
+                </p>
+                <div class="document-meta">
+                    <div class="meta-info">
+                        <span>📅 Сегодня</span>
+                        <span>👤 Бакижева С.А.</span>
+                    </div>
+                    <div class="document-actions">
+                        <button class="icon-btn" onclick="viewDocument('https://disk.yandex.ru/d/diHGTs14rEG9TQ', 'Выручка ЭСК')" title="Просмотр">
+                            👁️
+                        </button>
+                        <button class="icon-btn" onclick="downloadDocument('esk_revenue')" title="Скачать PDF">
+                            📥
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок технологического присоединения (НОВЫЙ) -->
+            <div class="document-card">
+                <div class="document-header">
+                    <h3 class="document-title">⚡ Блок технологического присоединения</h3>
+                    <span class="document-status status-updated">Обновлено</span>
+                </div>
+                <p class="document-description">
+                    Материалы по технологическому присоединению: документы, расчёты, переписка и сопутствующие файлы (папка на Яндекс.Диске)
+                </p>
+                <div class="document-meta">
+                    <div class="meta-info">
+                        <span>📅 Сегодня</span>
+                        <span>👤 Ответственный</span>
+                    </div>
+                    <div class="document-actions">
+                        <button class="icon-btn" onclick="viewDocument('https://disk.yandex.ru/d/PoFygLwfF9_Vew', 'Блок технологического присоединения')" title="Просмотр">
+                            👁️
+                        </button>
+                        <button class="icon-btn" onclick="window.open('https://disk.yandex.ru/d/PoFygLwfF9_Vew', '_blank')" title="Открыть папку">
+                            🔗
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для просмотра документов -->
+    <div class="modal" id="documentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Просмотр документа</h2>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="loader" id="loader"></div>
+            <div class="iframe-container" id="iframeContainer" style="display: none;">
+                <iframe id="documentFrame" src=""></iframe>
+            </div>
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                <button class="btn btn-primary" onclick="openInNewTab()">
+                    🔗 Открыть в новой вкладке
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal()">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Уведомления -->
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script>
+        // Текущий URL документа для модального окна
+        let currentDocumentUrl = '';
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentWeek();
+            updateLastUpdateTime();
+            setInterval(updateLastUpdateTime, 60000); // Обновление каждую минуту
+        });
+        
+        // Обновление текущей недели
+        function updateCurrentWeek() {
+            const now = new Date();
+            const weekNumber = getWeekNumber(now);
+            const year = now.getFullYear();
+            document.getElementById('currentWeek').textContent = `Неделя ${weekNumber}, ${year}`;
+        }
+        
+        // Получение номера недели
+        function getWeekNumber(date) {
+            const firstDayOfYear = new Date(date.getFullYear(), 0, 1);
+            const pastDaysOfYear = (date - firstDayOfYear) / 86400000;
+            return Math.ceil((pastDaysOfYear + firstDayOfYear.getDay() + 1) / 7);
+        }
+        
+        // Обновление времени последнего обновления
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('ru-RU', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('lastUpdate').textContent = timeString;
+        }
+        
+        // Просмотр документа
+        function viewDocument(url, title) {
+            currentDocumentUrl = url;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('documentModal').classList.add('active');
+            document.getElementById('loader').classList.add('active');
+            document.getElementById('iframeContainer').style.display = 'none';
+            document.getElementById('iframeContainer').innerHTML = `
+                <iframe id="documentFrame" src=""></iframe>
+            `;
+            
+            // Имитация загрузки
+            setTimeout(() => {
+                document.getElementById('loader').classList.remove('active');
+                document.getElementById('iframeContainer').style.display = 'block';
+                
+                // Для Google Docs используем встроенный просмотр
+                if (url.includes('docs.google.com')) {
+                    const embedUrl = url.replace('/edit', '/preview');
+                    document.getElementById('documentFrame').src = embedUrl;
+                } else {
+                    // Для Яндекс.Диска показываем сообщение
+                    document.getElementById('iframeContainer').innerHTML = `
+                        <div style="padding: 40px; text-align: center;">
+                            <h3 style="color: #667eea; margin-bottom: 20px;">📄 Документ готов к просмотру</h3>
+                            <p style="color: #718096; margin-bottom: 30px;">
+                                Для просмотра документа/папки с Яндекс.Диска нажмите кнопку ниже
+                            </p>
+                            <button class="btn btn-primary" onclick="window.open('${url}', '_blank')">
+                                Открыть
+                            </button>
+                        </div>
+                    `;
+                }
+            }, 1000);
+        }
+        
+        // Закрытие модального окна
+        function closeModal() {
+            document.getElementById('documentModal').classList.remove('active');
+            const frame = document.getElementById('documentFrame');
+            if (frame) frame.src = '';
+            currentDocumentUrl = '';
+        }
+        
+        // Открытие в новой вкладке
+        function openInNewTab() {
+            if (currentDocumentUrl) {
+                window.open(currentDocumentUrl, '_blank');
+            }
+        }
+        
+        // Экспорт всех документов в PDF
+        async function exportAllToPDF() {
+            showNotification('Подготовка документов к экспорту...', 'success');
+            
+            try {
+                // Создание временного контейнера для рендеринга
+                const tempContainer = document.createElement('div');
+                tempContainer.style.position = 'absolute';
+                tempContainer.style.left = '-9999px';
+                tempContainer.style.width = '794px'; // A4 width in pixels at 96 DPI
+                tempContainer.style.padding = '40px';
+                tempContainer.style.background = 'white';
+                tempContainer.style.fontFamily = 'Arial, sans-serif';
+                
+                // Формирование содержимого
+                const now = new Date();
+                const weekNumber = getWeekNumber(now);
+                const year = now.getFullYear();
+                
+                tempContainer.innerHTML = `
+                    <div style="color: #333;">
+                        <h1 style="color: #667eea; margin-bottom: 20px;">Материалы к еженедельному ВКС</h1>
+                        <p style="margin-bottom: 10px;"><strong>Дата формирования:</strong> ${now.toLocaleString('ru-RU')}</p>
+                        <p style="margin-bottom: 30px;"><strong>Неделя ${weekNumber}, ${year}</strong></p>
+                        
+                        <h2 style="color: #667eea; margin-bottom: 20px;">Список документов:</h2>
+                        
+                        <div style="margin-bottom: 25px; padding: 15px; border-left: 3px solid #667eea; background: #f8f9fa;">
+                            <h3 style="margin: 0 0 10px 0;">1. Доклад к ВКС</h3>
+                            <p style="margin: 5px 0;"><strong>Статус:</strong> <span style="color: #22543d;">Обновлено</span></p>
+                            <p style="margin: 5px 0;"><strong>Ответственный:</strong> Иванов И.И.</p>
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">Ссылка: https://disk.yandex.ru/i/GQ0ogsT5k_imvw</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px; padding: 15px; border-left: 3px solid #667eea; background: #f8f9fa;">
+                            <h3 style="margin: 0 0 10px 0;">2. Выручка (план/факт)</h3>
+                            <p style="margin: 5px 0;"><strong>Статус:</strong> <span style="color: #22543d;">Обновлено</span></p>
+                            <p style="margin: 5px 0;"><strong>Ответственный:</strong> Петрова А.В.</p>
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">Ссылка: https://disk.yandex.ru/i/dy8aFQLUiqnJJA</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px; padding: 15px; border-left: 3px solid #667eea; background: #f8f9fa;">
+                            <h3 style="margin: 0 0 10px 0;">3. Планируемая выручка</h3>
+                            <p style="margin: 5px 0;"><strong>Статус:</strong> <span style="color: #d69e2e;">Ожидает обновления</span></p>
+                            <p style="margin: 5px 0;"><strong>Ответственный:</strong> Сидоров П.П.</p>
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">Ссылка: https://disk.yandex.ru/i/QPpiG_ZkY4U5Wg</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px; padding: 15px; border-left: 3px solid #667eea; background: #f8f9fa;">
+                            <h3 style="margin: 0 0 10px 0;">4. Выручка ВОЛС</h3>
+                            <p style="margin: 5px 0;"><strong>Статус:</strong> <span style="color: #22543d;">Обновлено</span></p>
+                            <p style="margin: 5px 0;"><strong>Ответственный:</strong> Козлов Д.А.</p>
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">Ссылка: docs.google.com/spreadsheets/d/1Y9bM7z...</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px; padding: 15px; border-left: 3px solid #667eea; background: #f8f9fa;">
+                            <h3 style="margin: 0 0 10px 0;">5. Динамика ВОЛС</h3>
+                            <p style="margin: 5px 0;"><strong>Статус:</strong> <span style="color: #22543d;">Обновлено</span></p>
+                            <p style="margin: 5px 0;"><strong>Ответственный:</strong> Морозова Е.С.</p>
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">Ссылка: https://disk.yandex.ru/d/fvnOPaMMtztYUQ</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px; padding: 15px; border-left: 3px solid #667eea; background: #f8f9fa;">
+                            <h3 style="margin: 0 0 10px 0;">6. РГ ВОЛС</h3>
+                            <p style="margin: 5px 0;"><strong>Статус:</strong> <span style="color: #d69e2e;">Ожидает обновления</span></p>
+                            <p style="margin: 5px 0;"><strong>Ответственный:</strong> Новиков В.М.</p>
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">Ссылка: https://disk.yandex.ru/i/bia_XdrcCqjMkw</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px; padding: 15px; border-left: 3px solid #667eea; background: #f8f9fa;">
+                            <h3 style="margin: 0 0 10px 0;">7. Выручка ЭСК</h3>
+                            <p style="margin: 5px 0;"><strong>Статус:</strong> <span style="color: #22543d;">Обновлено</span></p>
+                            <p style="margin: 5px 0;"><strong>Ответственный:</strong> Корних В.Э.</p>
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">Ссылка: https://disk.yandex.ru/d/diHGTs14rEG9TQ</p>
+                        </div>
+
+                        <div style="margin-bottom: 25px; padding: 15px; border-left: 3px solid #667eea; background: #f8f9fa;">
+                            <h3 style="margin: 0 0 10px 0;">8. Блок технологического присоединения</h3>
+                            <p style="margin: 5px 0;"><strong>Статус:</strong> <span style="color: #22543d;">Обновлено</span></p>
+                            <p style="margin: 5px 0;"><strong>Ответственный:</strong> Ответственный</p>
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">Ссылка: https://disk.yandex.ru/d/PoFygLwfF9_Vew</p>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(tempContainer);
+                
+                // Используем html2canvas для рендеринга
+                const canvas = await html2canvas(tempContainer, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false
+                });
+                
+                // Создание PDF из canvas
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                
+                const imgData = canvas.toDataURL('image/png');
+                const imgWidth = 210; // A4 width in mm
+                const pageHeight = 297; // A4 height in mm
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+                
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+                
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                
+                // Удаление временного контейнера
+                document.body.removeChild(tempContainer);
+                
+                // Сохранение PDF
+                pdf.save(`VKS_Materials_Week${weekNumber}_${year}.pdf`);
+                
+                showNotification('PDF успешно сформирован и загружен!', 'success');
+            } catch (error) {
+                console.error('Ошибка при создании PDF:', error);
+                showNotification('Ошибка при создании PDF', 'error');
+            }
+        }
+        
+        // Скачивание отдельного документа
+        async function downloadDocument(docType) {
+            showNotification(`Подготовка документа к скачиванию...`, 'success');
+            
+            try {
+                // Информация о документах
+                const docInfo = {
+                    'report': { 
+                        title: 'Доклад к ВКС', 
+                        content: 'Основной документ с повесткой дня, ключевыми вопросами и решениями для обсуждения на еженедельной видеоконференции',
+                        responsible: 'Бугаенко Н.В.',
+                        url: 'https://disk.yandex.ru/i/GQ0ogsT5k_imvw'
+                    },
+                    'revenue': { 
+                        title: 'Выручка (план/факт)', 
+                        content: 'Сравнительный анализ плановых и фактических показателей выручки за отчетный период',
+                        responsible: 'Бугаенко Н.В.',
+                        url: 'https://disk.yandex.ru/i/dy8aFQLUiqnJJA'
+                    },
+                    'planned': { 
+                        title: 'Планируемая выручка', 
+                        content: 'Прогноз выручки на следующий отчетный период с детализацией по направлениям деятельности',
+                        responsible: 'Бугаенко Н.В.',
+                        url: 'https://disk.yandex.ru/i/QPpiG_ZkY4U5Wg'
+                    },
+                    'vols_revenue': { 
+                        title: 'Выручка ВОЛС', 
+                        content: 'Детальная информация по выручке от размещения волоконно-оптических линий связи',
+                        responsible: 'Корних В.Э.',
+                        url: 'https://docs.google.com/spreadsheets/d/1Y9bM7zLRf_gonMUgfQLl57Iu3NgPa78rBXnpxkKLvO0/edit'
+                    },
+                    'vols_dynamics': { 
+                        title: 'Динамика ВОЛС', 
+                        content: 'Анализ динамики развития волоконно-оптических сетей, прогнозы',
+                        responsible: 'Корних В.Э.',
+                        url: 'https://disk.yandex.ru/d/fvnOPaMMtztYUQ'
+                    },
+                    'rg_vols': { 
+                        title: 'РГ ВОЛС', 
+                        content: 'Отчет рабочей группы по развитию волоконно-оптических линий связи, текущие проекты и задачи',
+                        responsible: 'Корних В.Э.',
+                        url: 'https://disk.yandex.ru/i/bia_XdrcCqjMkw'
+                    },
+                    'esk_revenue': {
+                        title: 'Выручка ЭСК',
+                        content: 'Детальная информация по выручке электрических сетевых компаний',
+                        responsible: 'Корних В.Э.',
+                        url: 'https://disk.yandex.ru/d/diHGTs14rEG9TQ'
+                    },
+                    'tp_block': {
+                        title: 'Блок технологического присоединения',
+                        content: 'Материалы по технологическому присоединению: документы, расчёты, переписка и сопутствующие файлы (папка на Яндекс.Диске)',
+                        responsible: 'Ответственный',
+                        url: 'https://disk.yandex.ru/d/PoFygLwfF9_Vew'
+                    }
+                };
+                
+                const doc = docInfo[docType];
+                const now = new Date();
+                
+                // Создание временного контейнера для рендеринга
+                const tempContainer = document.createElement('div');
+                tempContainer.style.position = 'absolute';
+                tempContainer.style.left = '-9999px';
+                tempContainer.style.width = '794px';
+                tempContainer.style.padding = '40px';
+                tempContainer.style.background = 'white';
+                tempContainer.style.fontFamily = 'Arial, sans-serif';
+                
+                tempContainer.innerHTML = `
+                    <div style="color: #333;">
+                        <h1 style="color: #667eea; margin-bottom: 30px;">${doc.title}</h1>
+                        
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+                            <p style="margin: 10px 0;"><strong>Дата формирования:</strong> ${now.toLocaleString('ru-RU')}</p>
+                            <p style="margin: 10px 0;"><strong>Ответственный:</strong> ${doc.responsible}</p>
+                            <p style="margin: 10px 0;"><strong>Статус:</strong> Актуальный документ</p>
+                        </div>
+                        
+                        <h2 style="color: #667eea; margin-bottom: 15px;">Описание документа</h2>
+                        <p style="line-height: 1.6; margin-bottom: 30px;">${doc.content}</p>
+                        
+                        <h2 style="color: #667eea; margin-bottom: 15px;">Ссылка на документ</h2>
+                        <p style="color: #666; word-break: break-all;">${doc.url}</p>
+                        
+                        <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd;">
+                            <p style="font-size: 12px; color: #999; text-align: center;">
+                                Документ сформирован системой управления материалами ВКС
+                            </p>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(tempContainer);
+                
+                // Используем html2canvas для рендеринга
+                const canvas = await html2canvas(tempContainer, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false
+                });
+                
+                // Создание PDF из canvas
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                
+                const imgData = canvas.toDataURL('image/png');
+                const imgWidth = 210;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                
+                // Удаление временного контейнера
+                document.body.removeChild(tempContainer);
+                
+                // Сохранение PDF
+                pdf.save(`${doc.title.replace(/[\/\\?%*:|"<>]/g, '_')}.pdf`);
+                
+                showNotification('Документ успешно загружен!', 'success');
+            } catch (error) {
+                console.error('Ошибка при создании PDF:', error);
+                showNotification('Ошибка при создании PDF', 'error');
+            }
+        }
+        
+        // Обновление данных
+        function refreshData() {
+            showNotification('Обновление данных...', 'success');
+            
+            // Имитация обновления
+            document.querySelectorAll('.document-card').forEach(card => {
+                card.style.opacity = '0.5';
+            });
+            
+            setTimeout(() => {
+                document.querySelectorAll('.document-card').forEach(card => {
+                    card.style.opacity = '1';
+                });
+                updateLastUpdateTime();
+                showNotification('Данные успешно обновлены!', 'success');
+            }, 2000);
+        }
+        
+        // Показать/скрыть статистику
+        function showStatistics() {
+            const statsPanel = document.getElementById('statsPanel');
+            if (statsPanel.style.display === 'none') {
+                statsPanel.style.display = 'block';
+                // Анимация чисел
+                animateValue('updatedCount', 0, 4, 1000);
+                animateValue('pendingCount', 0, 2, 1000);
+            } else {
+                statsPanel.style.display = 'none';
+            }
+        }
+        
+        // Анимация чисел
+        function animateValue(id, start, end, duration) {
+            const element = document.getElementById(id);
+            const range = end - start;
+            const minTimer = 50;
+            let stepTime = Math.abs(Math.floor(duration / range));
+            stepTime = Math.max(stepTime, minTimer);
+            const startTime = new Date().getTime();
+            const endTime = startTime + duration;
+            let timer;
+            
+            function run() {
+                const now = new Date().getTime();
+                const remaining = Math.max((endTime - now) / duration, 0);
+                const value = Math.round(end - (remaining * range));
+                element.textContent = value;
+                if (value == end) {
+                    clearInterval(timer);
+                }
+            }
+            
+            timer = setInterval(run, stepTime);
+            run();
+        }
+        
+        // Показать настройки
+        function showSettings() {
+            showNotification('Настройки в разработке...', 'success');
+        }
+        
+        // Показать уведомление
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Обработка клавиш
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        // Закрытие модального окна при клике вне его
+        document.getElementById('documentModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
